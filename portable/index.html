@@ -477,16 +477,18 @@
           },
           {
             id: "step-final", number: "✓", shortLabel: "Final", title: "Final Details & Declarations",
-            description: "Always shown — deadline, materials, required declarations, and signature.",
+            description: "Always shown — deadline, charity background, materials, required declarations, and signature.",
             fields: [
               { id: "responseByDate", label: "When do you need a response by?", type: "date", width: 4 },
               { id: "supportingLink", label: "Supporting materials link", type: "url", width: 4, placeholder: "Optional URL" },
               { id: "referralSource", label: "How did you hear about us / referred by?", type: "text", width: 4 },
+              { id: "hasCharityDonations", label: "Have you participated in any charity donations?", type: "radio", options: ["Yes", "No"], width: 12 },
+              { id: "charityDonationsDetails", label: "Charity donation details", type: "textarea", width: 12, placeholder: "Optional — charity or cause name, year, type of contribution, or approximate amount", when: (d) => d.hasCharityDonations === "Yes" },
               { id: "supportingFile", label: "Supporting materials upload", type: "file", width: 12 },
               { id: "declAccurate", label: "I confirm the information provided is accurate and I am authorized to make this request.", type: "checkbox", required: true, width: 12 },
               { id: "declNoGuarantee", label: "I understand submitting this form does not guarantee availability, acceptance, or a confirmed booking.", type: "checkbox", required: true, width: 12 },
               { id: "declPrivacyBoundaries", label: "I agree to respect the talent's privacy, security protocols, and agreed boundaries.", type: "checkbox", required: true, width: 12 },
-              { id: "declConsentStorage", label: "I consent to my information being reviewed and stored to evaluate this request.", helpText: "Stored locally in this browser until exported or printed.", type: "checkbox", required: true, width: 12 },
+              { id: "declConsentStorage", label: "I consent to my information being reviewed and stored to evaluate this request.", helpText: "Submitted securely to management and saved locally in this browser.", type: "checkbox", required: true, width: 12 },
               { id: "signatureDataUrl", label: "Client Signature", type: "signature", required: true, width: 12 },
               { id: "signedDate", label: "Date signed", type: "date", defaultToday: true, width: 6 }
             ]

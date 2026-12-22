@@ -92,6 +92,8 @@ const CSV_COLUMNS = [
   { key: 'supportingFileName', label: 'Supporting Material File' },
   { key: 'supportingLink', label: 'Supporting Material Link' },
   { key: 'referralSource', label: 'How Did You Hear / Referred By' },
+  { key: 'hasCharityDonations', label: 'Participated in Charity Donations' },
+  { key: 'charityDonationsDetails', label: 'Charity Donation Details' },
   { key: 'declAccurate', label: 'Decl: Accurate & Authorized' },
   { key: 'declNoGuarantee', label: 'Decl: No Guarantee' },
   { key: 'declPrivacyBoundaries', label: 'Decl: Privacy & Boundaries' },

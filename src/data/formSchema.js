@@ -253,6 +253,8 @@ export function createEmptyForm() {
     supportingFileName: '',
     supportingLink: '',
     referralSource: '',
+    hasCharityDonations: '',
+    charityDonationsDetails: '',
 
     declAccurate: false,
     declNoGuarantee: false,

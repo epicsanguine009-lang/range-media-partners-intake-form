@@ -2192,6 +2192,43 @@ export default function App() {
 
                 <div className="field col-12">
                   <span className="field-label">
+                    Have you participated in any charity donations?
+                  </span>
+                  <div className="segmented-grid" style={{ maxWidth: '340px' }}>
+                    {['Yes', 'No'].map((opt) => (
+                      <label className="segmented-option" key={opt}>
+                        <input
+                          type="radio"
+                          name="hasCharityDonations"
+                          value={opt}
+                          checked={formData.hasCharityDonations === opt}
+                          onChange={(e) => updateField('hasCharityDonations', e.target.value)}
+                        />
+                        <span className="segmented-label">{opt}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                {formData.hasCharityDonations === 'Yes' && (
+                  <div className="field col-12">
+                    <label htmlFor="charityDonationsDetails" className="field-label">
+                      Charity Donation Details
+                      <span className="field-optional">Optional</span>
+                    </label>
+                    <textarea
+                      id="charityDonationsDetails"
+                      className="control"
+                      rows={3}
+                      placeholder="e.g. Charity or cause name, year, type of contribution, or approximate amount"
+                      value={formData.charityDonationsDetails}
+                      onChange={(e) => updateField('charityDonationsDetails', e.target.value)}
+                    />
+                  </div>
+                )}
+
+                <div className="field col-12">
+                  <span className="field-label">
                     <span>Supporting Materials Upload</span>
                     <span className="field-optional">Optional file</span>
                   </span>
