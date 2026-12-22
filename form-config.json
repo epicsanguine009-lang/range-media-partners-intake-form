@@ -163,19 +163,18 @@
     {
       "id": "branch-e",
       "number": "E",
-      "title": "Budget, Travel & NDA",
-      "showWhen": { "field": "requestType", "notEquals": "Private Meeting / Union" },
+      "title": "Charity Donation & Expenses",
+      "alwaysShown": true,
       "fields": [
-        { "id": "compensationType", "label": "Compensation type", "type": "radio", "options": ["Paid appearance", "Travel & expenses only", "Charity donation", "Unpaid"] },
+        { "id": "compensationType", "label": "Contribution / compensation type", "type": "radio", "defaultValue": "Charity donation", "options": ["Charity donation", "Travel & expenses only", "Paid appearance", "Unpaid"] },
+        { "id": "charityDonationAmount", "label": "Proposed donation amount", "type": "text" },
+        { "id": "charityDonationCurrency", "label": "Donation currency", "type": "select", "options": ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"] },
         { "id": "budgetAmount", "label": "Budget / fee offer", "type": "text" },
         { "id": "budgetCurrency", "label": "Currency", "type": "select", "options": ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"] },
         { "id": "budgetNegotiability", "label": "Negotiability", "type": "select", "options": ["Fixed budget", "Somewhat flexible", "Open to discussion"] },
         { "id": "paymentSchedule", "label": "Payment schedule", "type": "text" },
         { "id": "invoicingContact", "label": "Invoicing contact", "type": "text" },
-        { "id": "charityDonationAmount", "label": "Proposed donation amount", "type": "text" },
-        { "id": "charityDonationCurrency", "label": "Donation currency", "type": "select", "options": ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"] },
-        { "id": "coveredExpenses", "label": "Covered expenses", "type": "checkbox-group", "options": ["Flights", "Local transport", "Hotel", "Meals", "Personal security", "Styling", "None"] },
-        { "id": "ndaRequired", "label": "NDA required?", "type": "radio", "options": ["Yes", "No"] }
+        { "id": "coveredExpenses", "label": "Covered expenses", "type": "checkbox-group", "options": ["Flights", "Local transport", "Hotel", "Meals", "Personal security", "Styling", "None"] }
       ]
     },
     {

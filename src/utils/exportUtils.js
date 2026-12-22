@@ -86,7 +86,6 @@ const CSV_COLUMNS = [
   { key: 'charityDonationAmount', label: 'Charity Donation Amount' },
   { key: 'charityDonationCurrency', label: 'Donation Currency' },
   { key: 'coveredExpenses', label: 'Covered Expenses' },
-  { key: 'ndaRequired', label: 'NDA Required' },
   // Final Step
   { key: 'responseByDate', label: 'Response Needed By' },
   { key: 'supportingFileName', label: 'Supporting Material File' },

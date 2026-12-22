@@ -1920,18 +1920,18 @@ export default function App() {
               </section>
             )}
 
-            {/* BRANCH E: Budget, Travel & NDA */}
+            {/* BRANCH E: Charity Donation & Expenses */}
             {branches.showBranchE && (
               <section className="form-section" id="branch-e">
                 <div className="section-header">
                   <span className="section-number">E</span>
                   <div className="section-heading-group">
                     <h2 className="section-title">
-                      Budget, Travel &amp; NDA
+                      Charity Donation &amp; Expenses
                       <span className="branch-tag">Branch E</span>
                     </h2>
                     <p className="section-desc">
-                      Compensation, travel expenses, and confidentiality requirements.
+                      Always shown — proposed charity donation and optional travel expenses.
                     </p>
                   </div>
                 </div>
@@ -1939,7 +1939,7 @@ export default function App() {
                 <div className="field-grid">
                   <fieldset className="field col-12" style={{ border: 'none', padding: 0, margin: 0 }}>
                     <legend className="field-label" style={{ marginBottom: '6px' }}>
-                      Compensation Type
+                      Contribution / Compensation Type
                     </legend>
                     <div className="segmented-group seg-auto">
                       {COMPENSATION_OPTIONS.map((opt) => (
@@ -2106,30 +2106,6 @@ export default function App() {
                     </fieldset>
                   )}
 
-                  {branches.showNda && (
-                    <fieldset
-                      className="field col-12"
-                      style={{ border: 'none', padding: 0, margin: 0 }}
-                    >
-                      <legend className="field-label" style={{ marginBottom: '6px' }}>
-                        NDA Required?
-                      </legend>
-                      <div className="segmented-group seg-2" style={{ maxWidth: '280px' }}>
-                        {YES_NO_OPTIONS.map((opt) => (
-                          <label key={opt} className="segment-option">
-                            <input
-                              type="radio"
-                              name="ndaRequired"
-                              value={opt}
-                              checked={formData.ndaRequired === opt}
-                              onChange={() => updateField('ndaRequired', opt)}
-                            />
-                            <span className="segment-label">{opt}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                  )}
                 </div>
               </section>
             )}
@@ -2194,9 +2170,9 @@ export default function App() {
                   <span className="field-label">
                     Have you participated in any charity donations?
                   </span>
-                  <div className="segmented-grid" style={{ maxWidth: '340px' }}>
+                  <div className="segmented-group seg-2" style={{ maxWidth: '280px' }}>
                     {['Yes', 'No'].map((opt) => (
-                      <label className="segmented-option" key={opt}>
+                      <label className="segment-option" key={opt}>
                         <input
                           type="radio"
                           name="hasCharityDonations"
@@ -2204,7 +2180,7 @@ export default function App() {
                           checked={formData.hasCharityDonations === opt}
                           onChange={(e) => updateField('hasCharityDonations', e.target.value)}
                         />
-                        <span className="segmented-label">{opt}</span>
+                        <span className="segment-label">{opt}</span>
                       </label>
                     ))}
                   </div>

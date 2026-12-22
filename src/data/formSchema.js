@@ -93,9 +93,9 @@ export const RECORDING_OPTIONS = [
 ];
 
 export const COMPENSATION_OPTIONS = [
-  'Paid appearance',
-  'Travel & expenses only',
   'Charity donation',
+  'Travel & expenses only',
+  'Paid appearance',
   'Unpaid',
 ];
 
@@ -236,8 +236,8 @@ export function createEmptyForm() {
     giftingValue: '',
     giftingObligations: '',
 
-    // Branch E: Budget, Travel & NDA (Q4 != Union)
-    compensationType: 'Paid appearance',
+    // Branch E: Charity Donation & Expenses (always shown)
+    compensationType: 'Charity donation',
     budgetAmount: '',
     budgetCurrency: 'USD',
     budgetNegotiability: 'Somewhat flexible',
@@ -246,7 +246,6 @@ export function createEmptyForm() {
     charityDonationAmount: '',
     charityDonationCurrency: 'USD',
     coveredExpenses: [],
-    ndaRequired: 'No',
 
     // Final Step — Always Shown
     responseByDate: '',
@@ -292,15 +291,9 @@ export function getBranches(data, previewAll = false) {
     previewAll || showNonUnionTiming || showUnionTiming || showInPersonLogistics || showVirtualLogistics;
 
   const showBranchD = previewAll || !isUnion;
-  const showBranchE = previewAll || !isUnion;
+  const showBranchE = true;
   const showCoveredExpenses =
     previewAll || (showBranchE && data.compensationType !== 'Unpaid' && data.format !== 'Virtual');
-  const showNda =
-    previewAll ||
-    (showBranchE &&
-      (data.compensationType === 'Paid appearance' ||
-        data.requestType === BRAND_TYPE_VALUE ||
-        data.requestType === CORP_EVENT_VALUE));
 
   return {
     isUnion: showUnionSection,
@@ -323,7 +316,6 @@ export function getBranches(data, previewAll = false) {
       data.recordingPlan === 'Public broadcast',
     showBranchE,
     showCoveredExpenses,
-    showNda,
   };
 }
 
@@ -333,7 +325,7 @@ export const ALL_NAV_SECTIONS = [
   { id: 'branch-b', num: 'B', label: 'Request Details' },
   { id: 'branch-c', num: 'C', label: 'Timing & Venue' },
   { id: 'branch-d', num: 'D', label: 'Deliverables & Media' },
-  { id: 'branch-e', num: 'E', label: 'Budget & NDA' },
+  { id: 'branch-e', num: 'E', label: 'Charity' },
   { id: 'step-final', num: '✓', label: 'Final Declarations' },
 ];
 

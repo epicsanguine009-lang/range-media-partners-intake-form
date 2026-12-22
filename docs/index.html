@@ -459,20 +459,18 @@
             ]
           },
           {
-            id: "branch-e", number: "E", badge: "Branch E", shortLabel: "Budget & NDA", title: "Budget, Travel & NDA",
-            description: "Skipped automatically for Private Meeting / Union requests.",
-            when: isNonUnion,
+            id: "branch-e", number: "E", badge: "Branch E", shortLabel: "Charity", title: "Charity Donation & Expenses",
+            description: "Always shown — proposed charity donation and optional travel expenses.",
             fields: [
-              { id: "compensationType", label: "Compensation type", type: "radio", defaultValue: "Paid appearance", width: 12, options: ["Paid appearance", "Travel & expenses only", "Charity donation", "Unpaid"] },
+              { id: "compensationType", label: "Contribution / compensation type", type: "radio", defaultValue: "Charity donation", width: 12, options: ["Charity donation", "Travel & expenses only", "Paid appearance", "Unpaid"] },
+              { id: "charityDonationAmount", label: "Proposed donation amount", type: "text", width: 6, placeholder: "e.g. 10,000", when: (d) => d.compensationType === "Charity donation" },
+              { id: "charityDonationCurrency", label: "Currency", type: "select", defaultValue: "USD", options: ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"], width: 6, when: (d) => d.compensationType === "Charity donation" },
               { id: "budgetAmount", label: "Budget / fee offer", type: "text", width: 4, when: (d) => d.compensationType === "Paid appearance" },
               { id: "budgetCurrency", label: "Currency", type: "select", defaultValue: "USD", options: ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"], width: 4, when: (d) => d.compensationType === "Paid appearance" },
               { id: "budgetNegotiability", label: "Negotiability", type: "select", defaultValue: "Somewhat flexible", options: ["Fixed budget", "Somewhat flexible", "Open to discussion"], width: 4, when: (d) => d.compensationType === "Paid appearance" },
               { id: "paymentSchedule", label: "Payment schedule", type: "text", width: 6, when: (d) => d.compensationType === "Paid appearance" },
               { id: "invoicingContact", label: "Invoicing contact", type: "text", width: 6, when: (d) => d.compensationType === "Paid appearance" },
-              { id: "charityDonationAmount", label: "Proposed donation amount", type: "text", width: 6, when: (d) => d.compensationType === "Charity donation" },
-              { id: "charityDonationCurrency", label: "Currency", type: "select", defaultValue: "USD", options: ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"], width: 6, when: (d) => d.compensationType === "Charity donation" },
-              { id: "coveredExpenses", label: "Covered expenses", type: "checkbox-group", width: 12, options: ["Flights", "Local transport", "Hotel", "Meals", "Personal security", "Styling", "None"], when: (d) => d.compensationType !== "Unpaid" && d.format !== "Virtual" },
-              { id: "ndaRequired", label: "NDA required?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12, when: (d) => d.compensationType === "Paid appearance" || [BRAND, CORP].includes(d.requestType) }
+              { id: "coveredExpenses", label: "Covered expenses", type: "checkbox-group", width: 12, options: ["Flights", "Local transport", "Hotel", "Meals", "Personal security", "Styling", "None"], when: (d) => d.compensationType !== "Unpaid" && d.format !== "Virtual" }
             ]
           },
           {
