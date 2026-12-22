@@ -380,7 +380,7 @@ export default function App() {
               <ClipboardCheck size={18} strokeWidth={2} />
             </div>
             <div className="brand-text">
-              <span className="brand-title">Client &amp; Talent Request Form</span>
+              <span className="brand-title">Meeting Union Intake Form</span>
               <span
                 className={`save-status ${
                   saveState === 'saved'
@@ -529,7 +529,7 @@ export default function App() {
               </div>
               <p className="doc-eyebrow">RANGE MEDIA PARTNERS</p>
               <h1 className="doc-title" id="form-doc-title">
-                Client &amp; Request Intake Form
+                Meeting Union Intake Form
               </h1>
               <p className="doc-subtitle">
                 Complete the core details below. Additional sections open automatically based on
@@ -2365,7 +2365,7 @@ export default function App() {
 
             {/* Print-only document footer */}
             <div className="print-only print-doc-footer">
-              <span>Client &amp; Request Intake Form · Ref {formData.referenceId}</span>
+              <span>Meeting Union Intake Form · Ref {formData.referenceId}</span>
               <span>Date: {formData.signedDate}</span>
             </div>
           </div>
