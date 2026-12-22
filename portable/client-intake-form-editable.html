@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client &amp; Request Intake Form — Editable Portable Template</title>
+    <!--
+      HOW TO EDIT THIS FORM (ANY WEB BUILDER OR DEVELOPER):
+      Scroll to `const FORM_CONFIG = { ... }` in the script below.
+      Add, edit, reorder, or remove any section, field, option, or `showWhen` condition.
+      Zero external libraries or build steps required.
+    -->
+    <style>
+      :root {
+        --bg-desk: #f3f1ec;
+        --bg-sheet: #ffffff;
+        --bg-subtle: #f9f8f5;
+        --bg-input: #fcfcfa;
+        --ink: #1c1b18;
+        --ink-2: #4e4b45;
+        --ink-muted: #76726a;
+        --placeholder: #9b968c;
+        --border: #e7e3dc;
+        --border-field: #d4cfc6;
+        --accent: #1e4d45;
+        --accent-soft: #e6efed;
+        --accent-ring: rgba(30, 77, 69, 0.16);
+        --error: #a63232;
+        --error-bg: #fbeeee;
+        --success: #1f5f43;
+        --warn: #8a5a19;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        --font-serif: Georgia, "Times New Roman", serif;
+        --font-sig: "Brush Script MT", "Apple Chancery", "Snell Roundhand", Georgia, serif;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: var(--font-sans); font-size: 14.5px; line-height: 1.5; color: var(--ink); background: var(--bg-desk); min-height: 100vh; }
+      button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+      .topbar { position: sticky; top: 0; z-index: 40; background: rgba(249,248,245,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+      .topbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .brand-title { font-size: 14px; font-weight: 700; }
+      .save-status { font-size: 12px; color: var(--ink-muted); display: inline-flex; align-items: center; gap: 6px; }
+      .save-status.saved { color: var(--success); }
+      .save-status.dirty { color: var(--warn); }
+      .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+      .topbar-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+      .progress-track { height: 2px; background: var(--border); }
+      .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s ease; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-field); background: #fff; color: var(--ink); font-size: 13px; font-weight: 500; cursor: pointer; }
+      .btn:hover:not(:disabled) { background: var(--bg-subtle); }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+      .btn-primary:hover:not(:disabled) { opacity: .9; background: var(--accent); }
+      .btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+      .btn-danger { background: var(--error); border-color: var(--error); color: #fff; }
+      .btn-danger-ghost { background: transparent; border-color: transparent; color: var(--error); }
+      .btn-sm { padding: 5px 10px; font-size: 12px; }
+      .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
+
+      .wrap { max-width: 920px; margin: 0 auto; padding: 22px 16px 64px; }
+      .jump-strip { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; font-size: 12px; }
+      .jump-pill { white-space: nowrap; text-decoration: none; color: var(--ink-2); background: var(--bg-sheet); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-weight: 500; }
+      .jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+      .jump-count { margin-left: auto; white-space: nowrap; color: var(--ink-muted); font-weight: 600; padding-left: 8px; }
+
+      .sheet { background: var(--bg-sheet); border: 1px solid rgba(28,27,24,.08); border-radius: var(--radius-md); box-shadow: 0 12px 36px rgba(28,27,24,.06); overflow: hidden; }
+      .doc-header { padding: 34px 38px 26px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; flex-wrap: wrap; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+      .doc-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 500; margin: 0 0 8px; line-height: 1.12; }
+      .doc-subtitle { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 500px; }
+      .meta-box { min-width: 200px; padding: 12px 14px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px; }
+      .meta-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); display: block; }
+      .meta-ref-input { width: 100%; border: 1px solid transparent; background: transparent; font-weight: 700; font-size: 13.5px; padding: 2px 4px; margin: -2px -4px; border-radius: 4px; }
+      .meta-ref-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+      .val-banner { margin: 18px 38px 0; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--error-bg); border: 1px solid #e9c6c6; color: var(--error); font-size: 13px; }
+      .val-banner strong { display: block; }
+
+      .form-body { padding: 6px 38px 34px; }
+      .form-section { padding: 26px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 84px; }
+      .form-section:last-of-type { border-bottom: none; }
+      .form-section.is-hidden { display: none !important; }
+      .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+      .sec-num { font-size: 12px; font-weight: 700; color: var(--accent); min-width: 18px; }
+      .sec-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; margin: 0 0 2px; line-height: 1.2; }
+      .branch-chip { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: middle; }
+      .sec-desc { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+      .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 15px 17px; }
+      .col-12 { grid-column: span 12; }
+      .col-8 { grid-column: span 8; }
+      .col-6 { grid-column: span 6; }
+      .col-4 { grid-column: span 4; }
+      .field { display: flex; flex-direction: column; gap: 5px; scroll-margin-top: 104px; }
+      .field.is-hidden { display: none !important; }
+      .label { font-size: 13px; font-weight: 600; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .req { color: var(--accent); font-weight: 700; margin-left: 2px; }
+      .opt { font-size: 11.5px; font-weight: 400; color: var(--ink-muted); }
+      .control { width: 100%; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-field); background: var(--bg-input); font-size: 14px; scroll-margin-top: 104px; }
+      .control::placeholder { color: var(--placeholder); }
+      .control:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-ring); }
+      .control.has-error { border-color: var(--error); background: #fffafa; }
+      textarea.control { min-height: 86px; resize: vertical; }
+      .field-err { font-size: 12px; color: var(--error); font-weight: 500; }
+
+      .seg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+      .seg-opt { position: relative; cursor: pointer; }
+      .seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+      .seg-lbl { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-field); background: var(--bg-input); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+      .seg-opt input:checked + .seg-lbl { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+      .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .choice-card { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-field); background: var(--bg-input); font-size: 13px; font-weight: 500; cursor: pointer; }
+      .choice-card input { accent-color: var(--accent); margin: 3px 0 0; flex-shrink: 0; }
+      .choice-card.is-selected { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+      .choice-sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+
+      .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+      .check-tile { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-field); background: var(--bg-input); font-size: 13px; cursor: pointer; }
+      .check-tile input { accent-color: var(--accent); margin: 0; }
+      .check-tile.is-checked { border-color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+
+      .consent-card { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-subtle); cursor: pointer; font-size: 13.5px; }
+      .consent-card.has-error { border-color: var(--error); background: #fffafa; }
+      .consent-card input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+      .consent-note { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+      .file-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px dashed var(--border-field); background: var(--bg-input); font-size: 13px; flex-wrap: wrap; }
+      .file-box label { color: var(--accent); font-weight: 600; cursor: pointer; }
+      .file-box input[type="file"] { display: none; }
+
+      .sub-heading { grid-column: span 12; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 4px; }
+      .sub-heading.is-hidden { display: none !important; }
+
+      .sig-box { border: 1px solid var(--border-field); border-radius: var(--radius-md); overflow: hidden; background: #fff; scroll-margin-top: 104px; }
+      .sig-box.has-error { border-color: var(--error); }
+      .sig-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
+      .sig-tabs { display: inline-flex; background: var(--border); padding: 2px; border-radius: var(--radius-sm); }
+      .sig-tab { border: none; background: transparent; padding: 4px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 500; cursor: pointer; color: var(--ink-2); }
+      .sig-tab.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+      .sig-stage { position: relative; height: 155px; touch-action: none; background: #fff; }
+      .sig-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+      .sig-line { position: absolute; left: 22px; right: 22px; bottom: 32px; border-bottom: 1px dashed var(--border-field); pointer-events: none; }
+      .sig-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--placeholder); font-size: 13px; pointer-events: none; }
+      .sig-type-wrap { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+      .sig-type-preview { height: 96px; border: 1px dashed var(--border-field); border-radius: var(--radius-sm); background: var(--bg-input); display: flex; align-items: flex-end; justify-content: center; padding: 10px 16px 14px; overflow: hidden; }
+      .sig-type-text { font-family: var(--font-sig); font-style: italic; font-size: 44px; line-height: 1; color: #1c2d42; white-space: nowrap; }
+      .sig-foot { padding: 7px 12px; border-top: 1px solid var(--border); background: var(--bg-subtle); display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted); }
+      .sig-print { display: none; padding: 12px; }
+      .sig-print img { max-height: 58px; object-fit: contain; }
+
+      .doc-footer { padding: 20px 38px 26px; background: var(--bg-subtle); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .confirm-box { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: var(--radius-sm); background: var(--error-bg); color: var(--error); font-size: 12.5px; }
+
+      .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(28,27,24,.36); }
+      .drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(440px, 100vw); background: #fff; box-shadow: -10px 0 36px rgba(0,0,0,.14); display: flex; flex-direction: column; }
+      .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+      .drawer-head h2 { font-family: var(--font-serif); margin: 0; font-size: 1.3rem; font-weight: 500; }
+      .drawer-bulk { padding: 10px 20px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); display: flex; gap: 8px; }
+      .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+      .entry-card { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-subtle); padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+      .entry-sig { height: 34px; max-width: 160px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
+      .entry-actions { display: flex; justify-content: space-between; align-items: center; padding-top: 7px; border-top: 1px solid var(--border); }
+
+      .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 90; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+      .toast.is-error { background: var(--error); }
+      .hidden { display: none !important; }
+
+      @media (max-width: 680px) {
+        .doc-header, .form-body, .doc-footer { padding-left: 18px; padding-right: 18px; }
+        .val-banner { margin-left: 18px; margin-right: 18px; }
+        .col-8, .col-6, .col-4 { grid-column: span 12; }
+        .card-grid { grid-template-columns: 1fr; }
+      }
+      @media print {
+        @page { size: A4 portrait; margin: 12mm; }
+        body { background: #fff !important; font-size: 9.8pt; }
+        .no-print, .topbar, .jump-strip, .doc-footer, .val-banner, .sig-bar, .sig-stage, .sig-type-wrap, .backdrop, .drawer, .toast { display: none !important; }
+        .wrap { padding: 0; max-width: none; }
+        .sheet { border: none; box-shadow: none; }
+        .doc-header { padding: 0 0 12pt; border-bottom: 1.5pt solid #1c1b18; }
+        .form-body { padding: 0; }
+        .form-section { padding: 10pt 0; break-inside: avoid; page-break-inside: avoid; }
+        .sig-print { display: block !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div>
+          <div class="brand-title" id="barTitle">Client &amp; Request Intake Form</div>
+          <div id="saveStatus" class="save-status"><span class="dot"></span><span id="saveText">Auto-save enabled</span></div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-sm" id="browseAllBtn" title="Show all branches to browse without filling">Browse All</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="openDrawerBtn">Saved <span class="badge hidden" id="savedBadge">0</span></button>
+          <button type="button" class="btn btn-sm" id="csvBtn">CSV</button>
+          <button type="button" class="btn btn-sm" id="jsonBtn">JSON</button>
+          <button type="button" class="btn btn-primary btn-sm" id="printBtn">Print / PDF</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </header>
+
+    <main class="wrap">
+      <nav class="jump-strip no-print" id="jumpStrip" aria-label="Active sections"></nav>
+
+      <form class="sheet" id="intakeForm" novalidate>
+        <div class="doc-header">
+          <div>
+            <div id="docLogoWrap" style="display:none;align-items:center;padding:6px 10px;border-radius:6px;background:#f8f7ec;border:1px solid #e7e3dc;margin-bottom:12px;"><img id="docLogo" alt="Logo" style="display:block;height:44px;width:auto;object-fit:contain;" /></div>
+            <p class="eyebrow" id="docEyebrow"></p>
+            <h1 class="doc-title" id="docTitle"></h1>
+            <p class="doc-subtitle" id="docSubtitle"></p>
+          </div>
+          <div class="meta-box">
+            <div>
+              <label for="referenceId" class="meta-label">Reference ID</label>
+              <div style="display:flex;align-items:center;gap:6px">
+                <input id="referenceId" type="text" class="meta-ref-input" />
+                <button type="button" class="btn btn-ghost btn-sm no-print" id="regenRefBtn" title="New reference ID">↻</button>
+              </div>
+            </div>
+            <div>
+              <span class="meta-label">Requester</span>
+              <span style="font-size:13.5px;font-weight:700;letter-spacing:.02em" id="headerRequester">BARBARA KAIL</span>
+            </div>
+            <div>
+              <span class="meta-label">Date</span>
+              <span style="font-size:13px;font-weight:500" id="headerDate"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="val-banner hidden no-print" id="valBanner" role="alert">
+          <strong id="valSummary"></strong>
+          <span>Please review the highlighted fields below before saving your request.</span>
+        </div>
+
+        <div class="form-body" id="formBody"></div>
+
+        <div class="doc-footer no-print">
+          <div>
+            <button type="button" class="btn btn-ghost" id="resetBtn">Clear Form</button>
+            <div class="confirm-box hidden" id="resetConfirm">
+              <span>Clear all fields?</span>
+              <button type="button" class="btn btn-danger btn-sm" id="confirmResetBtn">Yes, clear</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cancelResetBtn">Cancel</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" id="prevSecBtn">← Prev</button>
+            <button type="button" class="btn btn-sm" id="nextSecBtn">Next →</button>
+            <button type="button" class="btn" id="footerPrintBtn">Print / Save PDF</button>
+            <button type="submit" class="btn btn-primary">Submit &amp; Save Entry</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <div class="backdrop hidden no-print" id="backdrop"></div>
+    <aside class="drawer hidden no-print" id="drawer" role="dialog" aria-modal="true" aria-label="Saved submissions">
+      <div class="drawer-head">
+        <div>
+          <h2>Saved Submissions</h2>
+          <div class="opt" id="drawerSub">Stored locally in this browser</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeDrawerBtn">✕</button>
+      </div>
+      <div class="drawer-bulk hidden" id="drawerBulk">
+        <button type="button" class="btn btn-sm" id="exportAllCsvBtn">Export All CSV</button>
+        <button type="button" class="btn btn-sm" id="exportAllJsonBtn">Export All JSON</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+
+    <div class="toast hidden no-print" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /* =====================================================================
+         FORM_CONFIG — EDIT SECTIONS, QUESTIONS, OPTIONS, AND BRANCH LOGIC HERE
+         ===================================================================== */
+      const UNION = "Private Meeting / Union";
+      const CHARITY = "Charity / Fundraising Appearance";
+      const MEDIA = "Media Interview / Podcast";
+      const BRAND = "Brand Partnership / Pitch";
+      const CORP = "Corporate or Private Event";
+
+      const isUnion = (d) => d.requestType === UNION;
+      const isNonUnion = (d) => d.requestType !== UNION;
+      const isInPerson = (d) => d.format === "In-person" || d.format === "Hybrid";
+      const isVirtual = (d) => d.format === "Virtual" || d.format === "Hybrid";
+
+      const FORM_CONFIG = {
+        title: "Client & Request Intake Form",
+        eyebrow: "RANGE MEDIA PARTNERS",
+        logoUrl: "data:image/jpeg;base64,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",
+        subtitle: "Complete the core flow below. Conditional branches open automatically—including a dedicated Private Meeting / Union path. Required fields are marked with *.",
+        accentColor: "#1e4d45",
+        referencePrefix: "REQ",
+        requesterName: "BARBARA KAIL",
+        // Paste your Formspree URL to receive submissions + files + signature PNG in your email:
+        // e.g. emailEndpoint: "https://formspree.io/f/YOUR_FORM_ID"
+        emailEndpoint: "",
+        storageKeyPrefix: "conditional_intake_v2",
+
+        sections: [
+          {
+            id: "step-2", number: "01", shortLabel: "Your Request", title: "Your Request",
+            description: "Always shown — controls Branches B, C, D, and E.",
+            fields: [
+              {
+                id: "requestType", label: "Type of request", type: "request-cards", required: true,
+                defaultValue: UNION, width: 12,
+                options: [
+                  { value: UNION, sub: "Personal connection, relationship/marriage inquiry, or private reunion" },
+                  { value: BRAND }, { value: MEDIA },
+                  { value: "Speaking Engagement / Panel" }, { value: CORP },
+                  { value: CHARITY }, { value: "Creative Collaboration" }
+                ]
+              },
+              { id: "requestDescription", label: "Brief description of the meeting or request", type: "textarea", required: true, width: 12, placeholder: "Summarize what you are requesting." },
+              { id: "whyThisTalent", label: "Why specifically this talent?", type: "textarea", width: 12, placeholder: "Why are you reaching out specifically to this talent?" },
+              { id: "format", label: "Format", type: "radio", required: true, defaultValue: "In-person", width: 12, options: ["In-person", "Virtual", "Hybrid"] }
+            ]
+          },
+          {
+            id: "branch-a", number: "A", badge: "Branch A", shortLabel: "Organization", title: "Organization Details",
+            description: "Shown when booking on behalf of an organization.",
+            when: (d) => d.bookingAs !== "Individual",
+            fields: [
+              { id: "orgName", label: "Organization / company name", type: "text", required: true, width: 6 },
+              { id: "orgWebsite", label: "Website or social media handles", type: "url", width: 6, placeholder: "https:// or @handle" },
+              { id: "orgRoleAuthority", label: "Your role / title & decision-making authority", type: "text", width: 6 },
+              { id: "associatedSponsors", label: "Associated sponsors or partner brands", type: "text", width: 6 },
+              { id: "workedBefore", label: "Have you worked with this talent or our agency before?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12 },
+              { id: "workedBeforeDetails", label: "Brief details of previous work", type: "textarea", width: 12, when: (d) => d.workedBefore === "Yes" }
+            ]
+          },
+          {
+            id: "branch-b", number: "B", badge: "Branch B", shortLabel: "Request Details", title: "Request-Specific Context",
+            description: "Tailored questions based on your selected request type.",
+            when: (d) => [UNION, CHARITY, MEDIA, BRAND].includes(d.requestType),
+            fields: [
+              // Private Meeting / Union
+              { id: "unionNature", label: "Nature of the request", type: "select", width: 6, when: isUnion, options: ["Fan reunion", "Personal introduction", "Romantic or marriage inquiry", "Private personal matter"] },
+              { id: "unionPreferredSetting", label: "Preferred setting (if requesting a meeting)", type: "select", width: 6, when: isUnion, options: ["Public venue", "Managed meet-and-greet", "Virtual introduction", "Open to management's preference"] },
+              { id: "unionAgeConfirmed", label: "I confirm I am 18 years of age or older.", type: "checkbox", required: true, width: 12, when: isUnion },
+              { id: "unionMetBefore", label: "Have you met or communicated directly with the talent before?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12, when: isUnion },
+              { id: "unionMetBeforeDetails", label: "When, where, and through which official channel?", type: "textarea", width: 12, when: (d) => isUnion(d) && d.unionMetBefore === "Yes" },
+              { id: "unionMessage", label: "Personal message or reason for requesting this union", type: "textarea", required: true, width: 12, when: isUnion, placeholder: "Share your message respectfully and clearly." },
+              { id: "unionSocialLink", label: "Social media profile or verification link", type: "url", width: 12, when: isUnion, placeholder: "Optional URL — helps management verify identity" },
+              { id: "unionAckNoGuarantee", label: "I understand management cannot guarantee a personal response, meeting, or romantic/personal relationship.", type: "checkbox", required: true, width: 12, when: isUnion },
+              { id: "unionAckNoScam", label: "I confirm I have not been asked for money or gifts by an unverified third party claiming to represent the talent.", type: "checkbox", required: true, width: 12, when: isUnion },
+              { id: "unionAckBoundaries", label: "I agree to respect the talent's decision, privacy, and personal boundaries.", type: "checkbox", required: true, width: 12, when: isUnion },
+              { id: "unionWantsTiming", label: "I am requesting a specific date, time, or virtual setting (opens Branch C).", type: "checkbox", width: 12, when: isUnion },
+              // Charity
+              { id: "charityNumber", label: "Registered charity / 501(c)(3) number", type: "text", required: true, width: 6, when: (d) => d.requestType === CHARITY },
+              { id: "charityProofFile", label: "Proof of nonprofit status", type: "file", width: 6, when: (d) => d.requestType === CHARITY },
+              { id: "charitySummary", label: "Brief summary of the cause and fundraising goal", type: "textarea", width: 12, when: (d) => d.requestType === CHARITY },
+              // Media
+              { id: "mediaShowNameLink", label: "Show / publication name & link", type: "text", required: true, width: 8, when: (d) => d.requestType === MEDIA },
+              { id: "mediaAudienceReach", label: "Audience reach", type: "text", width: 4, when: (d) => d.requestType === MEDIA },
+              { id: "mediaTopics", label: "Proposed topics / questions", type: "textarea", width: 12, when: (d) => d.requestType === MEDIA },
+              // Brand
+              { id: "brandCategory", label: "Product / service category", type: "text", width: 6, when: (d) => d.requestType === BRAND },
+              { id: "brandTargetMarket", label: "Target market", type: "text", width: 6, when: (d) => d.requestType === BRAND },
+              { id: "brandTimeline", label: "Campaign timeline", type: "text", width: 6, when: (d) => d.requestType === BRAND },
+              { id: "brandExclusivity", label: "Exclusivity needs", type: "text", width: 6, when: (d) => d.requestType === BRAND }
+            ]
+          },
+          {
+            id: "branch-c", number: "C", badge: "Branch C", shortLabel: "Timing & Venue", title: "Timing, Venue & Virtual Logistics",
+            description: "Schedule, venue access, security, and virtual setup.",
+            when: (d) => isNonUnion(d) || d.unionWantsTiming || isVirtual(d),
+            fields: [
+              { id: "preferredDate", label: "Preferred date", type: "date", requiredWhen: isNonUnion, width: 4, when: (d) => isNonUnion(d) || d.unionWantsTiming },
+              { id: "preferredTime", label: "Preferred time", type: "time", requiredWhen: isNonUnion, width: 4, when: (d) => isNonUnion(d) || d.unionWantsTiming },
+              { id: "timeZone", label: "Time zone", type: "select", requiredWhen: isNonUnion, width: 4, when: (d) => isNonUnion(d) || d.unionWantsTiming, options: ["UTC (GMT+0)", "WAT — Lagos (GMT+1)", "GMT / BST — London", "CET / CEST — Central Europe", "EST / EDT — US Eastern", "CST / CDT — US Central", "PST / PDT — US Pacific", "GST — Dubai (GMT+4)", "Other"] },
+              { id: "dateFlexibility", label: "Date flexibility", type: "radio", defaultValue: "Fixed", options: ["Fixed", "Within 1 week", "Within 1 month", "Open"], width: 8, when: isNonUnion },
+              { id: "expectedDuration", label: "Expected duration", type: "select", options: ["Under 15 min", "15–30 min", "30–60 min", "1–2 hrs", "Half day", "Full day"], width: 4, when: isNonUnion },
+              { id: "alternativeDates", label: "Alternative dates", type: "text", width: 12, when: (d) => isNonUnion(d) && d.dateFlexibility !== "Fixed" },
+
+              { type: "subheading", id: "sh-venue", label: "In-Person / Hybrid Venue & Security", when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "venueNameAddress", label: "Venue name & full address", type: "text", required: true, width: 8, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "venueCityCountry", label: "City / country", type: "text", required: true, width: 4, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "venueAccess", label: "Venue access", type: "select", options: ["Private", "Invite-only", "Ticketed", "Public"], width: 4, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "estimatedAttendees", label: "Estimated attendee count", type: "text", width: 4, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "dressCodeRules", label: "Dress code / rules", type: "text", width: 4, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "keyPeopleInRoom", label: "Names / roles of key people in the room", type: "text", width: 6, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "otherPublicFigures", label: "Other public figures attending", type: "text", width: 6, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "securityMeasures", label: "Security measures (access control, private entrance, green room)", type: "textarea", width: 12, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "minorsPresent", label: "Will minors (under 18) be present?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12, when: (d) => isNonUnion(d) && isInPerson(d) },
+              { id: "minorsGuardianConfirmed", label: "I confirm a parent, guardian, or chaperone will accompany any minors present.", type: "checkbox", width: 12, when: (d) => isNonUnion(d) && isInPerson(d) && d.minorsPresent === "Yes" },
+
+              { type: "subheading", id: "sh-virtual", label: "Virtual / Hybrid Setup", when: isVirtual },
+              { id: "videoPlatform", label: "Video platform", type: "select", options: ["Zoom", "Microsoft Teams", "Google Meet", "StreamYard", "Other"], width: 6, when: isVirtual },
+              { id: "techCheckNeeded", label: "Tech check needed?", type: "radio", defaultValue: "Yes", options: ["Yes", "No"], width: 6, when: isVirtual }
+            ]
+          },
+          {
+            id: "branch-d", number: "D", badge: "Branch D", shortLabel: "Deliverables", title: "Deliverables, Media & Usage Rights",
+            description: "Skipped automatically for Private Meeting / Union requests.",
+            when: isNonUnion,
+            fields: [
+              { id: "expectedParticipation", label: "Expected participation", type: "checkbox-group", width: 12, options: ["Conversation", "Photos", "Autographs", "Video shout-out", "Speech", "Q&A", "Product interaction", "Pre-event briefing"] },
+              { id: "recordingPlan", label: "Will the meeting be recorded, livestreamed, or broadcast?", type: "radio", defaultValue: "No recording", width: 12, options: ["No recording", "Personal photos only", "Internal use", "Public broadcast"] },
+              { id: "usagePlatforms", label: "Platforms", type: "text", width: 4, when: (d) => ["Internal use", "Public broadcast"].includes(d.recordingPlan) },
+              { id: "usageDuration", label: "Licensing / usage duration", type: "text", width: 4, when: (d) => ["Internal use", "Public broadcast"].includes(d.recordingPlan) },
+              { id: "talentEditApproval", label: "Talent edit-approval rights?", type: "radio", defaultValue: "Yes", options: ["Yes", "No"], width: 4, when: (d) => ["Internal use", "Public broadcast"].includes(d.recordingPlan) },
+              { id: "pressPresent", label: "Will press, photographers, or videographers be present?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12 },
+              { id: "pressDetails", label: "Outlet names & interview / red-carpet expectations", type: "textarea", width: 12, when: (d) => d.pressPresent === "Yes" },
+              { id: "socialPostsRequested", label: "Requesting social media posts, endorsements, or promotional usage?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12 },
+              { id: "socialDeliverables", label: "Deliverables", type: "text", width: 4, when: (d) => d.socialPostsRequested === "Yes" },
+              { id: "socialUsageDuration", label: "Usage duration", type: "text", width: 4, when: (d) => d.socialPostsRequested === "Yes" },
+              { id: "socialExclusivity", label: "Category exclusivity", type: "text", width: 4, when: (d) => d.socialPostsRequested === "Yes" },
+              { id: "giftingIncluded", label: "Any gifting or product placement?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12 },
+              { id: "giftingDetails", label: "Item description", type: "text", width: 4, when: (d) => d.giftingIncluded === "Yes" },
+              { id: "giftingValue", label: "Value", type: "text", width: 4, when: (d) => d.giftingIncluded === "Yes" },
+              { id: "giftingObligations", label: "Posting obligations", type: "text", width: 4, when: (d) => d.giftingIncluded === "Yes" }
+            ]
+          },
+          {
+            id: "branch-e", number: "E", badge: "Branch E", shortLabel: "Budget & NDA", title: "Budget, Travel & NDA",
+            description: "Skipped automatically for Private Meeting / Union requests.",
+            when: isNonUnion,
+            fields: [
+              { id: "compensationType", label: "Compensation type", type: "radio", defaultValue: "Paid appearance", width: 12, options: ["Paid appearance", "Travel & expenses only", "Charity donation", "Unpaid"] },
+              { id: "budgetAmount", label: "Budget / fee offer", type: "text", width: 4, when: (d) => d.compensationType === "Paid appearance" },
+              { id: "budgetCurrency", label: "Currency", type: "select", defaultValue: "USD", options: ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"], width: 4, when: (d) => d.compensationType === "Paid appearance" },
+              { id: "budgetNegotiability", label: "Negotiability", type: "select", defaultValue: "Somewhat flexible", options: ["Fixed budget", "Somewhat flexible", "Open to discussion"], width: 4, when: (d) => d.compensationType === "Paid appearance" },
+              { id: "paymentSchedule", label: "Payment schedule", type: "text", width: 6, when: (d) => d.compensationType === "Paid appearance" },
+              { id: "invoicingContact", label: "Invoicing contact", type: "text", width: 6, when: (d) => d.compensationType === "Paid appearance" },
+              { id: "charityDonationAmount", label: "Proposed donation amount", type: "text", width: 6, when: (d) => d.compensationType === "Charity donation" },
+              { id: "charityDonationCurrency", label: "Currency", type: "select", defaultValue: "USD", options: ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"], width: 6, when: (d) => d.compensationType === "Charity donation" },
+              { id: "coveredExpenses", label: "Covered expenses", type: "checkbox-group", width: 12, options: ["Flights", "Local transport", "Hotel", "Meals", "Personal security", "Styling", "None"], when: (d) => d.compensationType !== "Unpaid" && d.format !== "Virtual" },
+              { id: "ndaRequired", label: "NDA required?", type: "radio", defaultValue: "No", options: ["Yes", "No"], width: 12, when: (d) => d.compensationType === "Paid appearance" || [BRAND, CORP].includes(d.requestType) }
+            ]
+          },
+          {
+            id: "step-final", number: "✓", shortLabel: "Final", title: "Final Details & Declarations",
+            description: "Always shown — deadline, materials, required declarations, and signature.",
+            fields: [
+              { id: "responseByDate", label: "When do you need a response by?", type: "date", width: 4 },
+              { id: "supportingLink", label: "Supporting materials link", type: "url", width: 4, placeholder: "Optional URL" },
+              { id: "referralSource", label: "How did you hear about us / referred by?", type: "text", width: 4 },
+              { id: "supportingFile", label: "Supporting materials upload", type: "file", width: 12 },
+              { id: "declAccurate", label: "I confirm the information provided is accurate and I am authorized to make this request.", type: "checkbox", required: true, width: 12 },
+              { id: "declNoGuarantee", label: "I understand submitting this form does not guarantee availability, acceptance, or a confirmed booking.", type: "checkbox", required: true, width: 12 },
+              { id: "declPrivacyBoundaries", label: "I agree to respect the talent's privacy, security protocols, and agreed boundaries.", type: "checkbox", required: true, width: 12 },
+              { id: "declConsentStorage", label: "I consent to my information being reviewed and stored to evaluate this request.", helpText: "Stored locally in this browser until exported or printed.", type: "checkbox", required: true, width: 12 },
+              { id: "signatureDataUrl", label: "Client Signature", type: "signature", required: true, width: 12 },
+              { id: "signedDate", label: "Date signed", type: "date", defaultToday: true, width: 6 }
+            ]
+          }
+        ]
+      };
+
+      /* =====================================================================
+         ENGINE — Automatically renders, validates, persists & exports FORM_CONFIG
+         ===================================================================== */
+      (function () {
+        document.documentElement.style.setProperty("--accent", FORM_CONFIG.accentColor || "#1e4d45");
+        const DRAFT_KEY = FORM_CONFIG.storageKeyPrefix + "_draft";
+        const SUBS_KEY = FORM_CONFIG.storageKeyPrefix + "_subs";
+        const allItems = FORM_CONFIG.sections.flatMap((s) => s.fields.map((f) => ({ ...f, _sec: s })));
+        const dataFields = allItems.filter((f) => f.type !== "subheading");
+        const $ = (id) => document.getElementById(id);
+        const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+        const genRef = () => `${FORM_CONFIG.referencePrefix}-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+        const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+        const safeSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+        const safeDel = (k) => { try { localStorage.removeItem(k); } catch {} };
+        const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+        function emptyState() {
+          const s = {
+            referenceId: genRef(),
+            fullName: FORM_CONFIG.requesterName || "BARBARA KAIL",
+            email: "",
+            phone: "",
+            bookingAs: "Individual",
+            signatureMode: "draw",
+            signatureTyped: "",
+            signatureDataUrl: ""
+          };
+          dataFields.forEach((f) => {
+            if (f.type === "checkbox-group") s[f.id] = [];
+            else if (f.type === "checkbox") s[f.id] = false;
+            else if (f.defaultToday) s[f.id] = todayISO();
+            else s[f.id] = f.defaultValue || "";
+          });
+          return s;
+        }
+
+        let state = emptyState();
+        let submissions = [];
+        try { submissions = JSON.parse(safeGet(SUBS_KEY) || "[]") || []; } catch {}
+        try { const d = JSON.parse(safeGet(DRAFT_KEY) || "null"); if (d && d.data) state = { ...state, ...d.data }; } catch {}
+        if (!state.fullName) state.fullName = FORM_CONFIG.requesterName || "BARBARA KAIL";
+
+        let strokes = [], activeStroke = null, restoredImg = null, saveTimer = null, toastTimer = null;
+
+        document.title = FORM_CONFIG.title;
+        $("barTitle").textContent = FORM_CONFIG.title;
+        if (FORM_CONFIG.logoUrl) {
+          $("docLogo").src = FORM_CONFIG.logoUrl;
+          $("docLogo").alt = FORM_CONFIG.eyebrow || FORM_CONFIG.title;
+          $("docLogoWrap").style.display = "inline-flex";
+        }
+        $("docEyebrow").textContent = FORM_CONFIG.eyebrow;
+        $("docTitle").textContent = FORM_CONFIG.title;
+        $("docSubtitle").textContent = FORM_CONFIG.subtitle;
+        $("headerRequester").textContent = state.fullName;
+
+        let previewAll = false;
+        const secActive = (s) => (!s.when || Boolean(s.when(state)));
+        const secVisible = (s) => previewAll || secActive(s);
+        const fieldActive = (f) => secActive(f._sec) && (!f.when || Boolean(f.when(state)));
+        const fieldVisible = (f) => previewAll || fieldActive(f);
+        const fieldRequired = (f) => fieldActive(f) && (Boolean(f.required) || (typeof f.requiredWhen === "function" && Boolean(f.requiredWhen(state))));
+
+        function toast(msg, err) {
+          const t = $("toast");
+          t.textContent = msg;
+          t.className = "toast no-print" + (err ? " is-error" : "");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+        }
+
+        function renderForm() {
+          $("formBody").innerHTML = FORM_CONFIG.sections.map((sec) => {
+            const fieldsHtml = sec.fields.map((f) => {
+              if (f.type === "subheading") {
+                return `<p class="sub-heading" data-wrap="${f.id}">${esc(f.label)}</p>`;
+              }
+              const col = `col-${f.width || 12}`;
+              const reqStar = (f.required || f.requiredWhen) ? `<span class="req" data-req="${f.id}">*</span>` : "";
+              if (["text","email","tel","url","date","time"].includes(f.type)) {
+                return `<div class="field ${col}" data-wrap="${f.id}"><label class="label" for="${f.id}"><span>${esc(f.label)}${reqStar}</span></label><input class="control" id="${f.id}" type="${f.type}" placeholder="${esc(f.placeholder || "")}" /><span class="field-err hidden" data-err="${f.id}"></span></div>`;
+              }
+              if (f.type === "textarea") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><label class="label" for="${f.id}"><span>${esc(f.label)}${reqStar}</span></label><textarea class="control" id="${f.id}" placeholder="${esc(f.placeholder || "")}"></textarea><span class="field-err hidden" data-err="${f.id}"></span></div>`;
+              }
+              if (f.type === "select") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><label class="label" for="${f.id}"><span>${esc(f.label)}${reqStar}</span></label><select class="control" id="${f.id}"><option value="">Select…</option>${(f.options||[]).map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select><span class="field-err hidden" data-err="${f.id}"></span></div>`;
+              }
+              if (f.type === "radio") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><span class="label"><span>${esc(f.label)}${reqStar}</span></span><div class="seg-grid">${(f.options||[]).map(o=>`<label class="seg-opt"><input type="radio" name="${f.id}" value="${esc(o)}" /><span class="seg-lbl">${esc(o)}</span></label>`).join("")}</div><span class="field-err hidden" data-err="${f.id}"></span></div>`;
+              }
+              if (f.type === "request-cards") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><span class="label"><span>${esc(f.label)}${reqStar}</span></span><div class="card-grid">${(f.options||[]).map(o=>`<label class="choice-card" data-card="${f.id}"><input type="radio" name="${f.id}" value="${esc(o.value)}" /><span>${esc(o.value)}${o.sub?`<span class="choice-sub">${esc(o.sub)}</span>`:""}</span></label>`).join("")}</div><span class="field-err hidden" data-err="${f.id}"></span></div>`;
+              }
+              if (f.type === "checkbox-group") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><span class="label"><span>${esc(f.label)}</span><span class="opt">Select all that apply</span></span><div class="check-grid">${(f.options||[]).map(o=>`<label class="check-tile"><input type="checkbox" name="${f.id}" value="${esc(o)}" /><span>${esc(o)}</span></label>`).join("")}</div></div>`;
+              }
+              if (f.type === "checkbox") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><label class="consent-card" id="card-${f.id}"><input type="checkbox" id="${f.id}" /><div>${esc(f.label)}${reqStar}${f.helpText?`<span class="consent-note">${esc(f.helpText)}</span>`:""}<span class="field-err hidden" style="display:block;margin-top:4px" data-err="${f.id}"></span></div></label></div>`;
+              }
+              if (f.type === "file") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><span class="label"><span>${esc(f.label)}</span><span class="opt">Optional file</span></span><div class="file-box"><label>Attach file<input type="file" id="${f.id}" /></label><span class="opt" id="fname-${f.id}">No file attached</span></div></div>`;
+              }
+              if (f.type === "signature") {
+                return `<div class="field ${col}" data-wrap="${f.id}"><div class="label"><span>${esc(f.label)}${reqStar}</span><span class="opt" id="sigStatus">Draw or type</span></div><div class="sig-box" id="sigBox"><div class="sig-bar no-print"><div class="sig-tabs"><button type="button" class="sig-tab is-active" id="tabDraw">Draw</button><button type="button" class="sig-tab" id="tabType">Type</button></div><div style="display:flex;gap:6px"><button type="button" class="btn btn-ghost btn-sm" id="undoSigBtn" disabled>Undo</button><button type="button" class="btn btn-ghost btn-sm" id="clearSigBtn" disabled>Clear</button></div></div><div class="sig-stage" id="drawStage"><canvas class="sig-canvas" id="sigCanvas"></canvas><div class="sig-line"></div><div class="sig-placeholder" id="drawPlaceholder">Sign here with mouse, trackpad, or touch</div></div><div class="sig-type-wrap hidden" id="typeStage"><div class="sig-type-preview"><span class="sig-type-text" id="typedPreview"></span><span class="opt" id="typedPlaceholder" style="padding-bottom:14px">Your typed signature will appear here</span></div><input id="signatureTyped" type="text" class="control" placeholder="Type your full name to sign" /></div><div class="sig-print"><img id="printSigImg" alt="Signature" class="hidden" /><div id="printSigEmpty" style="font-style:italic;color:#777;border-bottom:1px dashed #aaa;padding-bottom:6px">Signature line</div></div><div class="sig-foot"><span id="sigModeText">Hand-drawn electronic signature</span><span id="sigDateText"></span></div></div><span class="field-err hidden" data-err="${f.id}"></span></div>`;
+              }
+              return "";
+            }).join("");
+            return `<section class="form-section" id="${sec.id}" data-sec="${sec.id}"><div class="sec-head"><span class="sec-num">${sec.number}</span><div><h2 class="sec-title">${esc(sec.title)}${sec.badge?`<span class="branch-chip">${esc(sec.badge)}</span>`:""}</h2>${sec.description?`<p class="sec-desc">${esc(sec.description)}</p>`:""}</div></div><div class="grid">${fieldsHtml}</div></section>`;
+          }).join("");
+        }
+
+        function updateBranchesAndProgress() {
+          let reqTotal = 0, reqDone = 0;
+          FORM_CONFIG.sections.forEach((sec) => {
+            const el = document.querySelector(`[data-sec="${sec.id}"]`);
+            if (el) el.classList.toggle("is-hidden", !secVisible(sec));
+          });
+          allItems.forEach((f) => {
+            const w = document.querySelector(`[data-wrap="${f.id}"]`);
+            if (w) w.classList.toggle("is-hidden", !fieldVisible(f));
+            if (f.type === "subheading") return;
+            const req = fieldRequired(f);
+            const star = document.querySelector(`[data-req="${f.id}"]`);
+            if (star) star.classList.toggle("hidden", !req);
+            if (req) {
+              reqTotal++;
+              const v = state[f.id];
+              if (typeof v === "boolean" ? v : Boolean(String(v || "").trim())) reqDone++;
+            }
+          });
+          const pct = reqTotal ? Math.round((reqDone / reqTotal) * 100) : 100;
+          $("progressFill").style.width = pct + "%";
+          $("jumpStrip").innerHTML = FORM_CONFIG.sections
+            .map((s) => {
+              const dim = !secActive(s) && !previewAll;
+              return `<button type="button" class="jump-pill" data-jump="${s.id}" style="${dim ? "opacity:.6;border-style:dashed;" : ""}" title="${dim ? "Click to preview this hidden branch" : esc(s.title)}">${s.number} ${esc(s.shortLabel || s.title)}</button>`;
+            }).join("")
+            + `<span class="jump-count">${reqDone}/${reqTotal} required</span>`;
+          $("jumpStrip").querySelectorAll("[data-jump]").forEach((btn) => {
+            btn.onclick = () => {
+              const id = btn.dataset.jump;
+              const sec = FORM_CONFIG.sections.find((s) => s.id === id);
+              if (sec && !secActive(sec) && !previewAll) {
+                previewAll = true;
+                syncBrowseBtn();
+                updateBranchesAndProgress();
+              }
+              currentSecId = id;
+              document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            };
+          });
+          $("headerDate").textContent = state.signedDate || todayISO();
+          if ($("sigDateText")) $("sigDateText").textContent = "Date signed: " + (state.signedDate || "—");
+        }
+
+        function scheduleSave() {
+          $("saveStatus").className = "save-status dirty";
+          $("saveText").textContent = "Saving draft…";
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            const ok = safeSet(DRAFT_KEY, JSON.stringify({ data: state, updatedAt: new Date().toISOString() }));
+            $("saveStatus").className = "save-status saved";
+            $("saveText").textContent = ok ? `Draft saved at ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Draft in session";
+          }, 350);
+        }
+
+        function clearErr(id) {
+          const e = document.querySelector(`[data-err="${id}"]`);
+          if (e) e.classList.add("hidden");
+          const el = $(id);
+          if (el && el.classList.contains("control")) el.classList.remove("has-error");
+          const card = $(`card-${id}`); if (card) card.classList.remove("has-error");
+          if (id === "signatureDataUrl" && $("sigBox")) $("sigBox").classList.remove("has-error");
+        }
+        function showErr(id, msg) {
+          const e = document.querySelector(`[data-err="${id}"]`);
+          if (e) { e.textContent = msg; e.classList.remove("hidden"); }
+          const el = $(id);
+          if (el && el.classList.contains("control")) el.classList.add("has-error");
+          const card = $(`card-${id}`); if (card) card.classList.add("has-error");
+          if (id === "signatureDataUrl" && $("sigBox")) $("sigBox").classList.add("has-error");
+        }
+
+        function rasterizeTyped(txt) {
+          const v = (txt || "").trim(); if (!v) return "";
+          const c = document.createElement("canvas"); c.width = 900; c.height = 220;
+          const ctx = c.getContext("2d"); ctx.fillStyle = "#1c2d42"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          let size = 96; ctx.font = `italic 500 ${size}px "Brush Script MT", Georgia, serif`;
+          while (ctx.measureText(v).width > 820 && size > 40) { size -= 6; ctx.font = `italic 500 ${size}px "Brush Script MT", Georgia, serif`; }
+          ctx.fillText(v, 450, 114); return c.toDataURL("image/png");
+        }
+        function drawStroke(ctx, s) {
+          if (!s.length) return;
+          ctx.save(); ctx.strokeStyle = "#1c2d42"; ctx.fillStyle = "#1c2d42"; ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0].x, s[0].y, 1.5, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
+          ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
+          for (let i = 1; i < s.length - 1; i++) ctx.quadraticCurveTo(s[i].x, s[i].y, (s[i].x+s[i+1].x)/2, (s[i].y+s[i+1].y)/2);
+          ctx.lineTo(s[s.length-1].x, s[s.length-1].y); ctx.stroke(); ctx.restore();
+        }
+        function renderCanvas() {
+          const canvas = $("sigCanvas"), stage = $("drawStage"); if (!canvas || !stage) return;
+          const r = stage.getBoundingClientRect(), w = Math.max(200, Math.floor(r.width)), h = Math.max(120, Math.floor(r.height)), dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+          if (restoredImg) { const sc = Math.min(w/restoredImg.naturalWidth, h/restoredImg.naturalHeight, 1); ctx.drawImage(restoredImg, (w-restoredImg.naturalWidth*sc)/2, (h-restoredImg.naturalHeight*sc)/2, restoredImg.naturalWidth*sc, restoredImg.naturalHeight*sc); }
+          strokes.forEach((s) => drawStroke(ctx, s)); if (activeStroke) drawStroke(ctx, activeStroke);
+          $("drawPlaceholder").classList.toggle("hidden", Boolean(restoredImg || strokes.length || activeStroke));
+          $("undoSigBtn").disabled = strokes.length === 0;
+          $("clearSigBtn").disabled = state.signatureMode === "draw" ? !(restoredImg || strokes.length || state.signatureDataUrl) : !state.signatureTyped;
+        }
+        function syncPrintSig() {
+          const img = $("printSigImg"); if (!img) return;
+          if (state.signatureDataUrl) { img.src = state.signatureDataUrl; img.classList.remove("hidden"); $("printSigEmpty").classList.add("hidden"); $("sigStatus").textContent = "Signature captured"; }
+          else { img.classList.add("hidden"); $("printSigEmpty").classList.remove("hidden"); $("sigStatus").textContent = "Draw or type"; }
+        }
+        function setSigMode(mode, silent) {
+          state.signatureMode = mode; const d = mode === "draw";
+          $("drawStage").classList.toggle("hidden", !d); $("typeStage").classList.toggle("hidden", d);
+          $("undoSigBtn").classList.toggle("hidden", !d);
+          $("tabDraw").classList.toggle("is-active", d); $("tabType").classList.toggle("is-active", !d);
+          $("sigModeText").textContent = d ? "Hand-drawn electronic signature" : "Typed electronic signature";
+          if (!silent) { strokes = []; activeStroke = null; restoredImg = null; state.signatureDataUrl = d ? "" : rasterizeTyped(state.signatureTyped); clearErr("signatureDataUrl"); syncPrintSig(); updateBranchesAndProgress(); scheduleSave(); }
+          renderCanvas();
+        }
+
+        function applyStateToDOM() {
+          $("referenceId").value = state.referenceId || "";
+          dataFields.forEach((f) => {
+            if (["text","email","tel","url","date","time","textarea","select"].includes(f.type)) {
+              const el = $(f.id); if (el) el.value = state[f.id] || "";
+            } else if (f.type === "radio" || f.type === "request-cards") {
+              document.querySelectorAll(`input[name="${f.id}"]`).forEach((r) => {
+                r.checked = r.value === state[f.id];
+                r.closest(".choice-card")?.classList.toggle("is-selected", r.checked);
+              });
+            } else if (f.type === "checkbox-group") {
+              const arr = Array.isArray(state[f.id]) ? state[f.id] : [];
+              document.querySelectorAll(`input[name="${f.id}"]`).forEach((c) => {
+                c.checked = arr.includes(c.value);
+                c.closest(".check-tile")?.classList.toggle("is-checked", c.checked);
+              });
+            } else if (f.type === "checkbox") {
+              const el = $(f.id); if (el) el.checked = Boolean(state[f.id]);
+            } else if (f.type === "file") {
+              const fn = $(`fname-${f.id}`); if (fn) fn.textContent = state[f.id] || "No file attached";
+            }
+          });
+          if ($("signatureTyped")) {
+            $("signatureTyped").value = state.signatureTyped || "";
+            $("typedPreview").textContent = state.signatureTyped || "";
+            $("typedPlaceholder").classList.toggle("hidden", Boolean((state.signatureTyped || "").trim()));
+          }
+          setSigMode(state.signatureMode || "draw", true);
+          restoredImg = null; strokes = []; activeStroke = null;
+          if (state.signatureMode === "draw" && state.signatureDataUrl) { const img = new Image(); img.onload = () => { restoredImg = img; renderCanvas(); }; img.src = state.signatureDataUrl; }
+          else renderCanvas();
+          syncPrintSig(); updateBranchesAndProgress(); renderDrawer();
+        }
+
+        function exportFile(content, fname, mime) {
+          const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        const escCsv = (v) => { const s = Array.isArray(v) ? v.join("; ") : typeof v === "boolean" ? (v ? "Yes" : "No") : String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+        function downloadCsv(entries, base) {
+          const cols = [["referenceId","Reference ID"],["fullName","Requester Name"],["submittedAt","Submitted At"], ...dataFields.map((f)=>[f.id, f.label])];
+          const head = cols.map((c) => escCsv(c[1])).join(",");
+          const rows = entries.map((e) => cols.map(([k]) => k === "submittedAt" ? escCsv(e.submittedAt || new Date().toISOString()) : k === "signatureDataUrl" ? escCsv(e.signatureDataUrl ? "Captured" : "No") : escCsv(e[k])).join(","));
+          const fname = `${(base || "intake").toLowerCase().replace(/[^a-z0-9-_]+/g,"-")}.csv`;
+          exportFile("\uFEFF" + [head, ...rows].join("\r\n"), fname, "text/csv;charset=utf-8"); toast(`Downloaded ${fname}`);
+        }
+        function downloadJson(entries, base) {
+          const payload = entries.length === 1 ? entries[0] : { exportedAt: new Date().toISOString(), count: entries.length, entries };
+          const fname = `${(base || "intake").toLowerCase().replace(/[^a-z0-9-_]+/g,"-")}.json`;
+          exportFile(JSON.stringify(payload, null, 2), fname, "application/json;charset=utf-8"); toast(`Downloaded ${fname}`);
+        }
+
+        function renderDrawer() {
+          $("savedBadge").textContent = String(submissions.length);
+          $("savedBadge").classList.toggle("hidden", !submissions.length);
+          $("drawerSub").textContent = submissions.length ? `${submissions.length} saved locally` : "Stored locally in this browser";
+          $("drawerBulk").classList.toggle("hidden", !submissions.length);
+          const body = $("drawerBody"); body.innerHTML = "";
+          if (!submissions.length) { body.innerHTML = `<div style="text-align:center;padding:40px 16px;color:var(--ink-muted);font-size:13.5px">No submitted entries yet.</div>`; return; }
+          submissions.forEach((entry) => {
+            const card = document.createElement("div"); card.className = "entry-card";
+            card.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px"><div><div style="font-weight:700;font-size:14px">${esc(entry.fullName || "Unnamed")}</div><div style="color:var(--accent);font-weight:600;font-size:11.5px">${esc(entry.referenceId)}</div></div><span class="opt">${esc(new Date(entry.submittedAt).toLocaleString())}</span></div><div class="opt">${esc(entry.email || "")}${entry.requestType ? " · " + esc(entry.requestType) : ""}</div>${entry.signatureDataUrl ? `<img class="entry-sig" src="${entry.signatureDataUrl}" alt="Signature" />` : ""}<div class="entry-actions"><div style="display:flex;gap:5px"><button type="button" class="btn btn-sm" data-a="load">Load</button><button type="button" class="btn btn-ghost btn-sm" data-a="csv">CSV</button><button type="button" class="btn btn-ghost btn-sm" data-a="json">JSON</button></div><button type="button" class="btn btn-danger-ghost btn-sm" data-a="del">Delete</button></div>`;
+            card.querySelector('[data-a="load"]').onclick = () => { const { id, submittedAt, ...rest } = entry; state = { ...emptyState(), ...rest }; applyStateToDOM(); toggleDrawer(false); toast(`Loaded ${entry.referenceId}`); scrollTo({ top: 0, behavior: "smooth" }); };
+            card.querySelector('[data-a="csv"]').onclick = () => downloadCsv([entry], entry.referenceId);
+            card.querySelector('[data-a="json"]').onclick = () => downloadJson([entry], entry.referenceId);
+            card.querySelector('[data-a="del"]').onclick = () => { submissions = submissions.filter((x) => x.id !== entry.id); safeSet(SUBS_KEY, JSON.stringify(submissions)); renderDrawer(); toast("Removed saved entry"); };
+            body.appendChild(card);
+          });
+        }
+        const toggleDrawer = (o) => { $("backdrop").classList.toggle("hidden", !o); $("drawer").classList.toggle("hidden", !o); };
+
+        renderForm();
+        $("referenceId").addEventListener("input", (e) => { state.referenceId = e.target.value; scheduleSave(); });
+        $("regenRefBtn").onclick = () => { state.referenceId = genRef(); $("referenceId").value = state.referenceId; scheduleSave(); };
+
+        dataFields.forEach((f) => {
+          if (["text","email","tel","url","date","time","textarea","select"].includes(f.type)) {
+            $(f.id).addEventListener("input", (e) => { state[f.id] = e.target.value; clearErr(f.id); updateBranchesAndProgress(); scheduleSave(); });
+          } else if (f.type === "radio" || f.type === "request-cards") {
+            document.querySelectorAll(`input[name="${f.id}"]`).forEach((r) => {
+              r.addEventListener("change", () => {
+                state[f.id] = r.value;
+                document.querySelectorAll(`[data-card="${f.id}"]`).forEach((c) => c.classList.toggle("is-selected", c.querySelector("input").checked));
+                clearErr(f.id); updateBranchesAndProgress(); scheduleSave();
+              });
+            });
+          } else if (f.type === "checkbox-group") {
+            document.querySelectorAll(`input[name="${f.id}"]`).forEach((c) => {
+              c.addEventListener("change", () => {
+                state[f.id] = Array.from(document.querySelectorAll(`input[name="${f.id}"]:checked`)).map((x) => x.value);
+                c.closest(".check-tile")?.classList.toggle("is-checked", c.checked);
+                scheduleSave();
+              });
+            });
+          } else if (f.type === "checkbox") {
+            $(f.id).addEventListener("change", (e) => { state[f.id] = e.target.checked; clearErr(f.id); updateBranchesAndProgress(); scheduleSave(); });
+          } else if (f.type === "file") {
+            $(f.id).addEventListener("change", (e) => {
+              const file = e.target.files?.[0];
+              if (file) fileMap[f.id] = file; else delete fileMap[f.id];
+              const name = file?.name || "";
+              state[f.id] = name; $(`fname-${f.id}`).textContent = name || "No file attached"; scheduleSave();
+            });
+          }
+        });
+
+        const fileMap = {};
+        function dataUrlToBlob(url) {
+          if (!url || !url.startsWith("data:")) return null;
+          const [head, b64] = url.split(",");
+          if (!b64) return null;
+          const m = head.match(/data:([^;]+);base64/);
+          const bin = atob(b64), arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return new Blob([arr], { type: m ? m[1] : "image/png" });
+        }
+
+        const canvas = $("sigCanvas"), getPt = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+        canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); canvas.setPointerCapture?.(e.pointerId); activeStroke = [getPt(e)]; renderCanvas(); });
+        canvas.addEventListener("pointermove", (e) => { if (!activeStroke) return; e.preventDefault(); activeStroke.push(getPt(e)); renderCanvas(); });
+        const end = () => { if (!activeStroke) return; strokes.push(activeStroke); activeStroke = null; renderCanvas(); state.signatureDataUrl = canvas.toDataURL("image/png"); clearErr("signatureDataUrl"); syncPrintSig(); updateBranchesAndProgress(); scheduleSave(); };
+        canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end); canvas.addEventListener("pointerleave", end);
+        addEventListener("resize", () => { if (state.signatureMode === "draw") renderCanvas(); });
+        $("tabDraw").onclick = () => setSigMode("draw");
+        $("tabType").onclick = () => setSigMode("type");
+        $("undoSigBtn").onclick = () => { strokes.pop(); renderCanvas(); state.signatureDataUrl = (strokes.length || restoredImg) ? canvas.toDataURL("image/png") : ""; syncPrintSig(); updateBranchesAndProgress(); scheduleSave(); };
+        $("clearSigBtn").onclick = () => { strokes = []; activeStroke = null; restoredImg = null; state.signatureDataUrl = ""; if (state.signatureMode === "type") { state.signatureTyped = ""; $("signatureTyped").value = ""; $("typedPreview").textContent = ""; $("typedPlaceholder").classList.remove("hidden"); } renderCanvas(); syncPrintSig(); updateBranchesAndProgress(); scheduleSave(); };
+        $("signatureTyped").addEventListener("input", (e) => { state.signatureTyped = e.target.value; $("typedPreview").textContent = e.target.value; $("typedPlaceholder").classList.toggle("hidden", Boolean(e.target.value.trim())); state.signatureDataUrl = rasterizeTyped(e.target.value); clearErr("signatureDataUrl"); syncPrintSig(); updateBranchesAndProgress(); scheduleSave(); });
+
+        let currentSecId = FORM_CONFIG.sections[0].id;
+        function syncBrowseBtn() {
+          const b = $("browseAllBtn");
+          b.textContent = previewAll ? "Smart Flow" : "Browse All";
+          b.className = "btn btn-sm" + (previewAll ? " btn-primary" : "");
+        }
+        $("browseAllBtn").onclick = () => {
+          previewAll = !previewAll;
+          syncBrowseBtn();
+          updateBranchesAndProgress();
+          toast(previewAll ? "Showing all branches — browse freely" : "Smart conditional flow enabled");
+        };
+        const stepSec = (dir) => {
+          const list = FORM_CONFIG.sections;
+          const idx = Math.max(0, list.findIndex((s) => s.id === currentSecId));
+          const target = list[Math.max(0, Math.min(list.length - 1, idx + dir))];
+          if (!target) return;
+          if (!secActive(target) && !previewAll) {
+            previewAll = true;
+            syncBrowseBtn();
+            updateBranchesAndProgress();
+          }
+          currentSecId = target.id;
+          document.getElementById(target.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        $("prevSecBtn").onclick = () => stepSec(-1);
+        $("nextSecBtn").onclick = () => stepSec(1);
+        $("csvBtn").onclick = () => downloadCsv([{ ...state }], state.referenceId);
+        $("jsonBtn").onclick = () => downloadJson([{ ...state }], state.referenceId);
+        $("printBtn").onclick = () => print();
+        $("footerPrintBtn").onclick = () => print();
+        $("openDrawerBtn").onclick = () => toggleDrawer(true);
+        $("closeDrawerBtn").onclick = () => toggleDrawer(false);
+        $("backdrop").onclick = () => toggleDrawer(false);
+        $("exportAllCsvBtn").onclick = () => downloadCsv(submissions, "intake-requests-all");
+        $("exportAllJsonBtn").onclick = () => downloadJson(submissions, "intake-requests-all");
+        $("resetBtn").onclick = () => { $("resetBtn").classList.add("hidden"); $("resetConfirm").classList.remove("hidden"); };
+        $("cancelResetBtn").onclick = () => { $("resetConfirm").classList.add("hidden"); $("resetBtn").classList.remove("hidden"); };
+        $("confirmResetBtn").onclick = () => { safeDel(DRAFT_KEY); Object.keys(fileMap).forEach((k) => delete fileMap[k]); state = emptyState(); dataFields.forEach((f) => clearErr(f.id)); $("valBanner").classList.add("hidden"); $("resetConfirm").classList.add("hidden"); $("resetBtn").classList.remove("hidden"); applyStateToDOM(); toast("Started a blank form"); scrollTo({ top: 0, behavior: "smooth" }); };
+
+        $("intakeForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const errs = {};
+          dataFields.forEach((f) => {
+            clearErr(f.id);
+            if (!fieldActive(f)) return;
+            const v = state[f.id];
+            if (fieldRequired(f)) {
+              if (f.type === "checkbox" && !v) errs[f.id] = "Please check this box to continue.";
+              else if (f.type === "signature" && !v) errs[f.id] = "Please draw or type your signature.";
+              else if (!String(v || "").trim()) errs[f.id] = `Please complete ${f.label}.`;
+            }
+            if (!errs[f.id] && f.type === "email" && String(v || "").trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim())) errs[f.id] = "Please enter a valid email address.";
+            if (!errs[f.id] && f.type === "tel" && f.required && String(v || "").replace(/\D/g, "").length < 7) errs[f.id] = "Please enter a valid phone number.";
+          });
+          const keys = Object.keys(errs);
+          if (keys.length) {
+            keys.forEach((k) => showErr(k, errs[k]));
+            $("valSummary").textContent = `${keys.length} required ${keys.length === 1 ? "field needs" : "fields need"} attention`;
+            $("valBanner").classList.remove("hidden");
+            const first = keys[0], tgt = first === "signatureDataUrl" ? $("sigBox") : ($(first) || $(`card-${first}`));
+            if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "center" });
+            toast(`Please complete ${keys.length} required ${keys.length === 1 ? "field" : "fields"}.`, true);
+            return;
+          }
+          $("valBanner").classList.add("hidden");
+          const entry = { ...state, id: `${Date.now()}`, submittedAt: new Date().toISOString() };
+          submissions = [entry, ...submissions]; safeSet(SUBS_KEY, JSON.stringify(submissions)); renderDrawer();
+
+          const endpoint = (FORM_CONFIG.emailEndpoint || "").trim();
+          if (endpoint) {
+            const submitBtn = $("intakeForm").querySelector('button[type="submit"]');
+            const origText = submitBtn.textContent;
+            submitBtn.disabled = true; submitBtn.textContent = "Sending…";
+            try {
+              const fd = new FormData();
+              fd.append("_subject", `New Intake Request — ${entry.referenceId} (${entry.fullName})`);
+              fd.append("Reference ID", entry.referenceId);
+              fd.append("Requester Name", entry.fullName);
+              dataFields.forEach((f) => {
+                if (!fieldActive(f) || f.type === "signature" || f.type === "file") return;
+                const val = entry[f.id];
+                if (Array.isArray(val) && val.length) fd.append(f.label, val.join(", "));
+                else if (typeof val === "boolean") fd.append(f.label, val ? "Yes" : "No");
+                else if (String(val || "").trim()) fd.append(f.label, String(val));
+              });
+              Object.entries(fileMap).forEach(([k, file]) => { if (file instanceof File) fd.append(k, file, file.name); });
+              const sigBlob = dataUrlToBlob(entry.signatureDataUrl);
+              if (sigBlob) fd.append("Signature", sigBlob, `${entry.referenceId}-signature.png`);
+              const res = await fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+              if (!res.ok) throw new Error(`Server returned ${res.status}`);
+              toast(`Sent ${entry.referenceId} to email & saved locally`);
+            } catch (err) {
+              toast(`Saved locally, email failed: ${err.message}`, true);
+            } finally {
+              submitBtn.disabled = false; submitBtn.textContent = origText;
+            }
+            return;
+          }
+          toast(`Saved locally (${entry.referenceId}) — add emailEndpoint to send directly`);
+        });
+
+        applyStateToDOM();
+      })();
+    </script>
+  </body>
+</html>

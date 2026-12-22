@@ -1,0 +1,200 @@
+{
+  "title": "Client & Request Intake Form",
+  "eyebrow": "RANGE MEDIA PARTNERS",
+  "logo": "public/range-media-partners-logo.jpg",
+  "requesterName": "BARBARA KAIL",
+  "referencePrefix": "REQ",
+  "sections": [
+    {
+      "id": "step-2",
+      "number": "01",
+      "title": "Your Request",
+      "alwaysShown": true,
+      "fields": [
+        {
+          "id": "requestType",
+          "label": "Type of Request",
+          "type": "radio",
+          "required": true,
+          "defaultValue": "Private Meeting / Union",
+          "triggers": "Branch B; skips Branches D & E when Private Meeting / Union",
+          "options": [
+            "Private Meeting / Union",
+            "Brand Partnership / Pitch",
+            "Media Interview / Podcast",
+            "Speaking Engagement / Panel",
+            "Corporate or Private Event",
+            "Charity / Fundraising Appearance",
+            "Creative Collaboration"
+          ]
+        },
+        { "id": "requestDescription", "label": "Brief description of the meeting or request", "type": "textarea", "required": true },
+        { "id": "whyThisTalent", "label": "Why specifically this talent?", "type": "textarea", "required": false },
+        {
+          "id": "format",
+          "label": "Format",
+          "type": "radio",
+          "required": true,
+          "defaultValue": "In-person",
+          "triggers": "Branch C logistics",
+          "options": ["In-person", "Virtual", "Hybrid"]
+        }
+      ]
+    },
+    {
+      "id": "branch-a",
+      "number": "A",
+      "title": "Organization Details",
+      "showWhen": { "field": "bookingAs", "notEquals": "Individual" },
+      "fields": [
+        { "id": "orgName", "label": "Organization / company name", "type": "text", "required": true },
+        { "id": "orgWebsite", "label": "Website or social media handles", "type": "url", "required": false },
+        { "id": "orgRoleAuthority", "label": "Your role / title & decision-making authority", "type": "text", "required": false },
+        { "id": "workedBefore", "label": "Have you worked with this talent or our agency before?", "type": "radio", "options": ["Yes", "No"], "defaultValue": "No" },
+        { "id": "workedBeforeDetails", "label": "Brief details of previous work", "type": "textarea", "showWhen": { "field": "workedBefore", "equals": "Yes" } },
+        { "id": "associatedSponsors", "label": "Associated sponsors or partner brands", "type": "text", "required": false }
+      ]
+    },
+    {
+      "id": "branch-b",
+      "number": "B",
+      "title": "Request-Specific Context",
+      "subBranches": [
+        {
+          "id": "branch-b-union",
+          "title": "Private Meeting / Union",
+          "showWhen": { "field": "requestType", "equals": "Private Meeting / Union" },
+          "fields": [
+            { "id": "unionNature", "label": "Nature of the request", "type": "select", "options": ["Fan reunion", "Personal introduction", "Romantic or marriage inquiry", "Private personal matter"] },
+            { "id": "unionAgeConfirmed", "label": "I confirm I am 18 years of age or older.", "type": "checkbox", "required": true },
+            { "id": "unionMetBefore", "label": "Have you met or communicated directly with the talent before?", "type": "radio", "options": ["Yes", "No"], "defaultValue": "No" },
+            { "id": "unionMetBeforeDetails", "label": "When, where, and through which official channel?", "type": "textarea", "showWhen": { "field": "unionMetBefore", "equals": "Yes" } },
+            { "id": "unionMessage", "label": "Personal message or reason for requesting this union", "type": "textarea", "required": true },
+            { "id": "unionSocialLink", "label": "Social media profile or verification link", "type": "url", "required": false },
+            { "id": "unionPreferredSetting", "label": "Preferred setting (if requesting a meeting)", "type": "select", "options": ["Public venue", "Managed meet-and-greet", "Virtual introduction", "Open to management's preference"] },
+            { "id": "unionAckNoGuarantee", "label": "I understand management cannot guarantee a personal response, meeting, or romantic/personal relationship.", "type": "checkbox", "required": true },
+            { "id": "unionAckNoScam", "label": "I confirm I have not been asked for money or gifts by an unverified third party claiming to represent the talent.", "type": "checkbox", "required": true },
+            { "id": "unionAckBoundaries", "label": "I agree to respect the talent's decision, privacy, and personal boundaries.", "type": "checkbox", "required": true },
+            { "id": "unionWantsSpecificDateOrVenue", "label": "Requesting a specific date, time, or setting?", "type": "checkbox" }
+          ]
+        },
+        {
+          "id": "branch-b-charity",
+          "title": "Charity / Fundraising Appearance",
+          "showWhen": { "field": "requestType", "equals": "Charity / Fundraising Appearance" },
+          "fields": [
+            { "id": "charityNumber", "label": "Registered charity / 501(c)(3) number", "type": "text", "required": true },
+            { "id": "charityProofFileName", "label": "Proof of nonprofit status", "type": "file" },
+            { "id": "charitySummary", "label": "Brief summary of the cause and fundraising goal", "type": "textarea" }
+          ]
+        },
+        {
+          "id": "branch-b-media",
+          "title": "Media Interview / Podcast",
+          "showWhen": { "field": "requestType", "equals": "Media Interview / Podcast" },
+          "fields": [
+            { "id": "mediaShowNameLink", "label": "Show / publication name & link", "type": "text", "required": true },
+            { "id": "mediaAudienceReach", "label": "Audience reach", "type": "text" },
+            { "id": "mediaTopics", "label": "Proposed topics / questions", "type": "textarea" }
+          ]
+        },
+        {
+          "id": "branch-b-brand",
+          "title": "Brand Partnership / Pitch",
+          "showWhen": { "field": "requestType", "equals": "Brand Partnership / Pitch" },
+          "fields": [
+            { "id": "brandCategory", "label": "Product / service category", "type": "text" },
+            { "id": "brandTargetMarket", "label": "Target market", "type": "text" },
+            { "id": "brandTimeline", "label": "Campaign timeline", "type": "text" },
+            { "id": "brandExclusivity", "label": "Exclusivity needs", "type": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "branch-c",
+      "number": "C",
+      "title": "Timing, Venue & Virtual Logistics",
+      "note": "Shown for all non-union requests; for Private Meeting / Union, shown only when requesting a specific date or virtual setting.",
+      "fields": [
+        { "id": "preferredDate", "label": "Preferred date", "type": "date", "requiredForNonUnion": true },
+        { "id": "preferredTime", "label": "Preferred time", "type": "time", "requiredForNonUnion": true },
+        { "id": "timeZone", "label": "Time zone", "type": "select", "requiredForNonUnion": true },
+        { "id": "dateFlexibility", "label": "Date flexibility", "type": "radio", "options": ["Fixed", "Within 1 week", "Within 1 month", "Open"] },
+        { "id": "alternativeDates", "label": "Alternative dates", "type": "text", "showWhen": { "field": "dateFlexibility", "notEquals": "Fixed" } },
+        { "id": "expectedDuration", "label": "Expected duration", "type": "select", "options": ["Under 15 min", "15–30 min", "30–60 min", "1–2 hrs", "Half day", "Full day"] },
+        { "id": "venueNameAddress", "label": "Venue name & full address", "type": "text", "requiredForInPersonNonUnion": true },
+        { "id": "venueCityCountry", "label": "City / country", "type": "text", "requiredForInPersonNonUnion": true },
+        { "id": "venueAccess", "label": "Venue access", "type": "select", "options": ["Private", "Invite-only", "Ticketed", "Public"] },
+        { "id": "estimatedAttendees", "label": "Estimated attendee count", "type": "text" },
+        { "id": "keyPeopleInRoom", "label": "Names / roles of key people in the room", "type": "text" },
+        { "id": "minorsPresent", "label": "Will minors (under 18) be present?", "type": "radio", "options": ["Yes", "No"] },
+        { "id": "minorsGuardianConfirmed", "label": "Guardian / chaperone confirmation", "type": "checkbox", "showWhen": { "field": "minorsPresent", "equals": "Yes" } },
+        { "id": "otherPublicFigures", "label": "Other public figures attending", "type": "text" },
+        { "id": "securityMeasures", "label": "Security measures", "type": "textarea" },
+        { "id": "dressCodeRules", "label": "Dress code / rules", "type": "text" },
+        { "id": "videoPlatform", "label": "Video platform", "type": "select", "options": ["Zoom", "Microsoft Teams", "Google Meet", "StreamYard", "Other"] },
+        { "id": "techCheckNeeded", "label": "Tech check needed?", "type": "radio", "options": ["Yes", "No"] }
+      ]
+    },
+    {
+      "id": "branch-d",
+      "number": "D",
+      "title": "Deliverables, Media & Usage Rights",
+      "showWhen": { "field": "requestType", "notEquals": "Private Meeting / Union" },
+      "fields": [
+        { "id": "expectedParticipation", "label": "Expected participation", "type": "checkbox-group", "options": ["Conversation", "Photos", "Autographs", "Video shout-out", "Speech", "Q&A", "Product interaction", "Pre-event briefing"] },
+        { "id": "recordingPlan", "label": "Will the meeting be recorded, livestreamed, or broadcast?", "type": "radio", "options": ["No recording", "Personal photos only", "Internal use", "Public broadcast"] },
+        { "id": "usagePlatforms", "label": "Platforms", "type": "text" },
+        { "id": "usageDuration", "label": "Licensing / usage duration", "type": "text" },
+        { "id": "talentEditApproval", "label": "Talent edit-approval rights", "type": "radio", "options": ["Yes", "No"] },
+        { "id": "pressPresent", "label": "Will press, photographers, or videographers be present?", "type": "radio", "options": ["Yes", "No"] },
+        { "id": "pressDetails", "label": "Outlet names & interview/red-carpet expectations", "type": "textarea" },
+        { "id": "socialPostsRequested", "label": "Requesting social media posts, endorsements, or promotional usage?", "type": "radio", "options": ["Yes", "No"] },
+        { "id": "socialDeliverables", "label": "Deliverables", "type": "text" },
+        { "id": "socialUsageDuration", "label": "Usage duration", "type": "text" },
+        { "id": "socialExclusivity", "label": "Category exclusivity", "type": "text" },
+        { "id": "giftingIncluded", "label": "Any gifting or product placement?", "type": "radio", "options": ["Yes", "No"] },
+        { "id": "giftingDetails", "label": "Item description", "type": "text" },
+        { "id": "giftingValue", "label": "Value", "type": "text" },
+        { "id": "giftingObligations", "label": "Posting obligations", "type": "text" }
+      ]
+    },
+    {
+      "id": "branch-e",
+      "number": "E",
+      "title": "Budget, Travel & NDA",
+      "showWhen": { "field": "requestType", "notEquals": "Private Meeting / Union" },
+      "fields": [
+        { "id": "compensationType", "label": "Compensation type", "type": "radio", "options": ["Paid appearance", "Travel & expenses only", "Charity donation", "Unpaid"] },
+        { "id": "budgetAmount", "label": "Budget / fee offer", "type": "text" },
+        { "id": "budgetCurrency", "label": "Currency", "type": "select", "options": ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"] },
+        { "id": "budgetNegotiability", "label": "Negotiability", "type": "select", "options": ["Fixed budget", "Somewhat flexible", "Open to discussion"] },
+        { "id": "paymentSchedule", "label": "Payment schedule", "type": "text" },
+        { "id": "invoicingContact", "label": "Invoicing contact", "type": "text" },
+        { "id": "charityDonationAmount", "label": "Proposed donation amount", "type": "text" },
+        { "id": "charityDonationCurrency", "label": "Donation currency", "type": "select", "options": ["USD", "GBP", "EUR", "NGN", "CAD", "AUD"] },
+        { "id": "coveredExpenses", "label": "Covered expenses", "type": "checkbox-group", "options": ["Flights", "Local transport", "Hotel", "Meals", "Personal security", "Styling", "None"] },
+        { "id": "ndaRequired", "label": "NDA required?", "type": "radio", "options": ["Yes", "No"] }
+      ]
+    },
+    {
+      "id": "step-final",
+      "number": "Final",
+      "title": "Final Details & Declarations",
+      "alwaysShown": true,
+      "fields": [
+        { "id": "responseByDate", "label": "When do you need a response by?", "type": "date" },
+        { "id": "supportingFileName", "label": "Supporting materials (file upload)", "type": "file" },
+        { "id": "supportingLink", "label": "Supporting materials (link)", "type": "url" },
+        { "id": "referralSource", "label": "How did you hear about us / referred by?", "type": "text" },
+        { "id": "declAccurate", "label": "I confirm the information provided is accurate and I am authorized to make this request.", "type": "checkbox", "required": true },
+        { "id": "declNoGuarantee", "label": "I understand submitting this form does not guarantee availability, acceptance, or a confirmed booking.", "type": "checkbox", "required": true },
+        { "id": "declPrivacyBoundaries", "label": "I agree to respect the talent's privacy, security protocols, and agreed boundaries.", "type": "checkbox", "required": true },
+        { "id": "declConsentStorage", "label": "I consent to my information being reviewed and stored to evaluate this request.", "type": "checkbox", "required": true },
+        { "id": "signatureDataUrl", "label": "Electronic signature", "type": "signature", "required": true },
+        { "id": "signedDate", "label": "Date signed", "type": "date" }
+      ]
+    }
+  ]
+}
