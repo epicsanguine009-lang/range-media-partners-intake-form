@@ -305,7 +305,7 @@
         requesterName: "BARBARA KAIL",
         // Paste your Formspree URL to receive submissions + files + signature PNG in your email:
         // e.g. emailEndpoint: "https://formspree.io/f/YOUR_FORM_ID"
-        emailEndpoint: "",
+        emailEndpoint: "https://formspree.io/f/moewpvpo",
         storageKeyPrefix: "conditional_intake_v2",
 
         sections: [
@@ -894,20 +894,27 @@
             try {
               const fd = new FormData();
               fd.append("_subject", `New Intake Request — ${entry.referenceId} (${entry.fullName})`);
-              fd.append("Reference ID", entry.referenceId);
-              fd.append("Requester Name", entry.fullName);
+              fd.append("referenceId", entry.referenceId);
+              fd.append("fullName", entry.fullName);
               dataFields.forEach((f) => {
                 if (!fieldActive(f) || f.type === "signature" || f.type === "file") return;
                 const val = entry[f.id];
-                if (Array.isArray(val) && val.length) fd.append(f.label, val.join(", "));
-                else if (typeof val === "boolean") fd.append(f.label, val ? "Yes" : "No");
-                else if (String(val || "").trim()) fd.append(f.label, String(val));
+                if (Array.isArray(val) && val.length) fd.append(f.id, val.join(", "));
+                else if (typeof val === "boolean") fd.append(f.id, val ? "Yes" : "No");
+                else if (String(val || "").trim()) fd.append(f.id, String(val));
               });
               Object.entries(fileMap).forEach(([k, file]) => { if (file instanceof File) fd.append(k, file, file.name); });
               const sigBlob = dataUrlToBlob(entry.signatureDataUrl);
-              if (sigBlob) fd.append("Signature", sigBlob, `${entry.referenceId}-signature.png`);
+              if (sigBlob) fd.append("signature", sigBlob, `${entry.referenceId}-signature.png`);
               const res = await fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-              if (!res.ok) throw new Error(`Server returned ${res.status}`);
+              if (!res.ok) {
+                let detail = "";
+                try {
+                  const errJson = await res.json();
+                  detail = errJson.error || (Array.isArray(errJson.errors) ? errJson.errors.map((e) => e.message).join("; ") : "");
+                } catch {}
+                throw new Error(detail || `Server returned ${res.status}`);
+              }
               toast(`Sent ${entry.referenceId} to email & saved locally`);
             } catch (err) {
               toast(`Saved locally, email failed: ${err.message}`, true);

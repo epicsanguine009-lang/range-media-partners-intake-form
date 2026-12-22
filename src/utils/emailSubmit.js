@@ -10,7 +10,7 @@
 //   export const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/you@example.com';
 // ============================================================================
 
-export const EMAIL_ENDPOINT = '';
+export const EMAIL_ENDPOINT = 'https://formspree.io/f/moewpvpo';
 
 function dataUrlToBlob(dataUrl) {
   if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) {
@@ -26,13 +26,6 @@ function dataUrlToBlob(dataUrl) {
     bytes[i] = binary.charCodeAt(i);
   }
   return new Blob([bytes], { type: mime });
-}
-
-function humanizeKey(key) {
-  return key
-    .replace(/([A-Z])/g, ' $1')
-    .replace(/^./, (ch) => ch.toUpperCase())
-    .trim();
 }
 
 export async function submitFormToEmail({
@@ -62,29 +55,29 @@ export async function submitFormToEmail({
       return;
     }
     if (Array.isArray(value)) {
-      if (value.length > 0) formData.append(humanizeKey(key), value.join(', '));
+      if (value.length > 0) formData.append(key, value.join(', '));
       return;
     }
     if (typeof value === 'boolean') {
-      formData.append(humanizeKey(key), value ? 'Yes' : 'No');
+      formData.append(key, value ? 'Yes' : 'No');
       return;
     }
     if (String(value).trim().length > 0) {
-      formData.append(humanizeKey(key), String(value));
+      formData.append(key, String(value));
     }
   });
 
   // Attach real uploaded files when present
   Object.entries(files).forEach(([fieldName, file]) => {
     if (file instanceof File) {
-      formData.append(humanizeKey(fieldName), file, file.name);
+      formData.append(fieldName, file, file.name);
     }
   });
 
   // Attach captured signature image as a real PNG
   const sigBlob = dataUrlToBlob(data.signatureDataUrl);
   if (sigBlob) {
-    formData.append('Signature', sigBlob, `${data.referenceId || 'intake'}-signature.png`);
+    formData.append('signature', sigBlob, `${data.referenceId || 'intake'}-signature.png`);
   }
 
   try {
